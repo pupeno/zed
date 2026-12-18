@@ -44,10 +44,10 @@ pub static RELEASE_CHANNEL: LazyLock<ReleaseChannel> =
 #[cfg(target_os = "windows")]
 pub fn app_identifier() -> &'static str {
     match *RELEASE_CHANNEL {
-        ReleaseChannel::Dev => "Zed-Editor-Dev",
-        ReleaseChannel::Nightly => "Zed-Editor-Nightly",
-        ReleaseChannel::Preview => "Zed-Editor-Preview",
-        ReleaseChannel::Stable => "Zed-Editor-Stable",
+        ReleaseChannel::Dev => "ZedP-Editor-Dev",
+        ReleaseChannel::Nightly => "ZedP-Editor-Nightly",
+        ReleaseChannel::Preview => "ZedP-Editor-Preview",
+        ReleaseChannel::Stable => "ZedP-Editor-Stable",
     }
 }
 
@@ -199,16 +199,16 @@ impl ReleaseChannel {
 
     /// Returns whether we want to poll for updates for this [`ReleaseChannel`]
     pub fn poll_for_updates(&self) -> bool {
-        !matches!(self, ReleaseChannel::Dev)
+        false
     }
 
     /// Returns the display name for this [`ReleaseChannel`].
     pub fn display_name(&self) -> &'static str {
         match self {
-            ReleaseChannel::Dev => "Zed Dev",
-            ReleaseChannel::Nightly => "Zed Nightly",
-            ReleaseChannel::Preview => "Zed Preview",
-            ReleaseChannel::Stable => "Zed",
+            ReleaseChannel::Dev => "ZedP Dev",
+            ReleaseChannel::Nightly => "ZedP Nightly",
+            ReleaseChannel::Preview => "ZedP Preview",
+            ReleaseChannel::Stable => "ZedP",
         }
     }
 
@@ -227,19 +227,19 @@ impl ReleaseChannel {
         if cfg!(target_os = "windows") {
             // Must match the AppUserModelID on the Windows installer's shortcuts.
             match self {
-                ReleaseChannel::Dev => "ZedIndustries.Zed.Dev",
-                ReleaseChannel::Nightly => "ZedIndustries.Zed.Nightly",
-                ReleaseChannel::Preview => "ZedIndustries.Zed.Preview",
-                ReleaseChannel::Stable => "ZedIndustries.Zed",
+                ReleaseChannel::Dev => "Pupeno.ZedP.Dev",
+                ReleaseChannel::Nightly => "Pupeno.ZedP.Nightly",
+                ReleaseChannel::Preview => "Pupeno.ZedP.Preview",
+                ReleaseChannel::Stable => "Pupeno.ZedP",
             }
         } else {
             // Used as the Wayland application ID and X11 WM_CLASS.
             // Must also match the macOS bundle identifier.
             match self {
-                ReleaseChannel::Dev => "dev.zed.Zed-Dev",
-                ReleaseChannel::Nightly => "dev.zed.Zed-Nightly",
-                ReleaseChannel::Preview => "dev.zed.Zed-Preview",
-                ReleaseChannel::Stable => "dev.zed.Zed",
+                ReleaseChannel::Dev => "io.github.pupeno.ZedP-Dev",
+                ReleaseChannel::Nightly => "io.github.pupeno.ZedP-Nightly",
+                ReleaseChannel::Preview => "io.github.pupeno.ZedP-Preview",
+                ReleaseChannel::Stable => "io.github.pupeno.ZedP",
             }
         }
     }
@@ -313,4 +313,12 @@ mod tests {
             "https://zed.dev/docs/settings"
         );
     }
+}
+
+#[test]
+fn zedp_stable_identity() {
+    let channel = ReleaseChannel::Stable;
+    assert_eq!(channel.display_name(), "ZedP");
+    assert!(channel.app_id().ends_with(".ZedP"));
+    assert!(!channel.poll_for_updates());
 }

@@ -1,3 +1,11 @@
+# ZedP
+
+I'm Pablo Fernandez and ZedP is my fork of Zed. It is not meant to be a permanent fork, but my consolidation of all the contributions I would like to get in Zed so that I have an editor that is useable for me until they are accepted in Zed.
+
+You are welcome to use ZedP and to contribute to ZedP as well, but remember the goal is for this to disappear once contributions are merged into Zed itself.
+
+---
+
 # Zed
 
 [![Zed](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/zed-industries/zed/main/assets/badge/v0.json)](https://zed.dev)
